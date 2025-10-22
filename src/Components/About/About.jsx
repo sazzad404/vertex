@@ -38,9 +38,9 @@ const About = () => {
           </div>
           <div className="flex justify-center">
             <img
-              src="https://i.postimg.cc/XN4nyv3K/about-illustration.png"
+              src="https://i.ibb.co/xqgn5gZk/how-to-sell-online-course.jpg"
               alt="About Vertex"
-              className="w-full max-w-md rounded-2xl shadow-2xl"
+              className="w-full max-w-md object-cover rounded-2xl shadow-2xl"
             />
           </div>
         </section>

@@ -1,7 +1,7 @@
 import React from "react";
 import logo from "../assets/remove.png";
 import { FaUserCircle } from "react-icons/fa";
-import { NavLink } from "react-router";
+import { Link, NavLink } from "react-router";
 
 const NavBar = () => {
   const links = (
@@ -45,7 +45,7 @@ const NavBar = () => {
             tabIndex="-1"
             className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow"
           >
-           {links}
+            {links}
           </ul>
         </div>
         <img
@@ -55,15 +55,13 @@ const NavBar = () => {
         />
       </div>
       <div className="navbar-center hidden lg:flex">
-        <ul className="menu menu-horizontal px-1">
-         
-          {links}
-         
-        </ul>
+        <ul className="menu menu-horizontal px-1">{links}</ul>
       </div>
-      <div className="navbar-end">
-
-        <p className="font-semibold flex items-center gap-3 text-lg"><FaUserCircle size={30} />Profile</p>
+      <div className="navbar-end gap-3">
+        <FaUserCircle size={30} />
+        <Link to={"/auth/login"} className="font-semibold btn flex items-center bg-yellow-300 rounded-lg text-lg">
+          Log In
+        </Link>
       </div>
     </div>
   );

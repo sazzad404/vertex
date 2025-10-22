@@ -1,9 +1,10 @@
 import React from "react";
-import { FaStar } from "react-icons/fa"; // ⭐ from react-icons
+import { FaStar } from "react-icons/fa";
+import { motion } from "framer-motion";
 
 const CourseCard = ({ data }) => {
   const {
-    skillId,
+    
     skillName,
     providerName,
     price,
@@ -14,11 +15,18 @@ const CourseCard = ({ data }) => {
   } = data;
 
   return (
-    <div className="bg-white shadow-md cursor-pointer p-4 rounded-2xl overflow-hidden  hover:shadow-lg transition duration-300">
+    <motion.div
+      className="bg-white shadow-md w-90 cursor-pointer p-4 rounded-2xl overflow-hidden"
+      initial={{ opacity: 0, y: 50 }}       
+      whileInView={{ opacity: 1, y: 0 }}    
+      viewport={{ once: true }}
+      transition={{ duration: 0.6 }}
+      whileHover={{ scale: 1.03 }}         
+    >
       <img
         src={image}
         alt={skillName}
-        className="w-full rounded-2xl h-48 object-center object-cover"
+        className="w-full rounded-2xl h-48 object-center object-cover transition-transform duration-500 hover:scale-105"
       />
       <div className="p-4">
         <h3 className="text-lg font-semibold text-gray-800 mb-1">
@@ -48,7 +56,7 @@ const CourseCard = ({ data }) => {
           View Details
         </button>
       </div>
-    </div>
+    </motion.div>
   );
 };
 
