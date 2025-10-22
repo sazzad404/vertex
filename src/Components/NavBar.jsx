@@ -8,14 +8,14 @@ const NavBar = () => {
     <>
       <li>
         <NavLink to={"/home"}>
-          <a className="font-semibold text-lg">Home</a>
+          <p className="font-semibold text-lg">Home</p>
         </NavLink>
       </li>
 
       <li>
         <NavLink to={"/about"}>
           {" "}
-          <a className="font-semibold text-lg">about</a>
+          <p className="font-semibold text-lg">about</p>
         </NavLink>
       </li>
     </>

@@ -16,6 +16,7 @@ const router = createBrowserRouter([
       {
         index:true,
         path:"/home",
+        loader:()=> fetch("/data.json"),
         element:<Home></Home>
       },{
         path:"/about",

@@ -1,0 +1,43 @@
+[
+  {
+    "id": 1,
+    "name": "Jhankar Mahbub",
+    "rating": 4.9,
+    "expertise": "Web Development",
+    "students": 1200,
+    "image": "https://i.ibb.co/1f92BnFM/unnamed.jpg",
+    "profile": "https://www.facebook.com/JhankarMahbub/"
+  },
+  {
+    "id": 2,
+    "name": "Priya Das",
+    "rating": 4.8,
+    "expertise": "Yoga & Health",
+    "students": 950,
+    "image": "https://i.ibb.co/1fSTJ1W7/pexels-divinetechygirl-1181690.jpg"
+  },
+  {
+    "id": 3,
+    "name": "Robbert Pattinson",
+    "rating": 4.7,
+    "expertise": "Music & Guitar",
+    "students": 1100,
+    "image": "https://i.ibb.co/8gcScQJK/Pattinson.webp"
+  },
+  {
+    "id": 4,
+    "name": "Munzereen Shahid",
+    "rating": 4.9,
+    "expertise": "Spoken English",
+    "students": 890,
+    "image": "https://i.ibb.co/CK61hDWF/munzereen-shahid-logo.jpg"
+  },
+  {
+    "id": 5,
+    "name": "Rahul Chowdhury",
+    "rating": 4.8,
+    "expertise": "Cooking & Culinary",
+    "students": 1030,
+    "image": "https://i.ibb.co/p9PkHrX/famous-chefs-jamie-oliver.jpg"
+  }
+]
