@@ -1,0 +1,74 @@
+[
+  {
+    "skillId": 1,
+    "skillName": "Beginner Guitar Lessons",
+    "providerName": "Alex Martin",
+    "providerEmail": "alex@skillswap.com",
+    "price": 20,
+    "rating": 4.8,
+    "slotsAvailable": 3,
+    "description": "Acoustic guitar classes for complete beginners. Learn chords, strumming patterns, and basic songs.",
+    "image": "https://i.postimg.cc/vT7GZzZz/guitar-lessons.png",
+    "category": "Music"
+  },
+  {
+    "skillId": 2,
+    "skillName": "Spoken English Practice",
+    "providerName": "Sara Hossain",
+    "providerEmail": "sara@skillswap.com",
+    "price": 10,
+    "rating": 4.6,
+    "slotsAvailable": 5,
+    "description": "Conversational English sessions for non-native speakers. Improve fluency and pronunciation with real-life topics.",
+    "image": "https://i.postimg.cc/mrYF7KxQ/spoken-english.png",
+    "category": "Language"
+  },
+  {
+    "skillId": 3,
+    "skillName": "Yoga for Beginners",
+    "providerName": "Priya Das",
+    "providerEmail": "priya@skillswap.com",
+    "price": 15,
+    "rating": 4.9,
+    "slotsAvailable": 4,
+    "description": "Gentle yoga classes focused on flexibility, relaxation, and breath control. Suitable for all ages.",
+    "image": "https://i.postimg.cc/L8V6X3dz/yoga-class.png",
+    "category": "Health & Fitness"
+  },
+  {
+    "skillId": 4,
+    "skillName": "Basic Web Development",
+    "providerName": "Michael Lee",
+    "providerEmail": "michael@skillswap.com",
+    "price": 25,
+    "rating": 4.7,
+    "slotsAvailable": 2,
+    "description": "Learn HTML, CSS, and JavaScript to build your first website from scratch. Perfect for beginners.",
+    "image": "https://i.postimg.cc/fykPQnH4/web-dev.png",
+    "category": "Technology"
+  },
+  {
+    "skillId": 5,
+    "skillName": "Photography Basics",
+    "providerName": "Nadia Rahman",
+    "providerEmail": "nadia@skillswap.com",
+    "price": 18,
+    "rating": 4.5,
+    "slotsAvailable": 6,
+    "description": "Understand lighting, composition, and camera settings to take professional-quality photos.",
+    "image": "https://i.postimg.cc/dQmghV9N/photography.png",
+    "category": "Art"
+  },
+  {
+    "skillId": 6,
+    "skillName": "Cooking Traditional Dishes",
+    "providerName": "Rahul Chowdhury",
+    "providerEmail": "rahul@skillswap.com",
+    "price": 12,
+    "rating": 4.9,
+    "slotsAvailable": 5,
+    "description": "Learn to cook delicious home-style meals and traditional dishes with simple ingredients.",
+    "image": "https://i.postimg.cc/Hn0mV0Pt/cooking-class.png",
+    "category": "Culinary"
+  }
+]
