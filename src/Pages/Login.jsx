@@ -1,4 +1,4 @@
-import React, { use, useState } from "react";
+import React, { use, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -7,33 +7,50 @@ import { AuthContext } from "../Provider/AuthProvider";
 
 const Login = () => {
   const [form, setForm] = useState({ email: "", password: "" });
- const [error, setError] = useState("")
-  const location = useLocation()
-  const navigate = useNavigate()
+  const [error, setError] = useState("");
+  const emailRef = useRef(null);
+
+  const location = useLocation();
+  const navigate = useNavigate();
   console.log(location);
 
   const handleChange = (e) =>
     setForm({ ...form, [e.target.name]: e.target.value });
 
-  const { LoginUser } = use(AuthContext);
+  const { LoginUser, forgotPassword } = use(AuthContext);
+
+
 
   const handleLogin = (e) => {
     e.preventDefault();
     const form = e.target;
     const email = form.email.value;
+
     const password = form.password.value;
     LoginUser(email, password)
       .then((result) => {
         const user = result.user;
 
-        // console.log(user);
-        navigate(`${location.state? location.state : "/home"}`)
+        console.log(user);
+        navigate(`${location.state ? location.state : "/home"}`);
       })
       .catch((error) => {
         const errorCode = error.code;
         // const errorMessage = error.message;
         // console.log(errorMessage);
-        setError(errorCode)
+        setError(errorCode);
+      });
+  };
+  const handleForgotPassword = () => {
+    // console.log("forgot pas", emailRef.current);
+    const email = emailRef.current.value
+    forgotPassword(email)
+      .then((result) => {
+        console.log(result);
+        alert("check your mail")
+      })
+      .catch((error) => {
+        console.log(error);
       });
   };
 
@@ -62,6 +79,7 @@ const Login = () => {
           <input
             type="email"
             name="email"
+            ref={emailRef}
             value={form.email}
             onChange={handleChange}
             placeholder="Email"
@@ -77,10 +95,10 @@ const Login = () => {
             required
             className="p-3 rounded-lg bg-white/30 placeholder-white text-white focus:outline-none focus:ring-2 focus:ring-indigo-400"
           />
-          <p className="text-end cursor-pointer">Forgot password?</p>
-          {
-            error&& <p className="text-sm text-red-500">{error}</p>
-          }
+          <p onClick={handleForgotPassword} className="text-end cursor-pointer">
+            Forgot password?
+          </p>
+          {error && <p className="text-sm text-red-500">{error}</p>}
           <button
             type="submit"
             className="w-full py-3 rounded-lg bg-indigo-600 text-white font-semibold hover:bg-indigo-700 transition"

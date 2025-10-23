@@ -4,6 +4,7 @@ import {
   createUserWithEmailAndPassword,
   getAuth,
   onAuthStateChanged,
+  sendPasswordResetEmail,
   signInWithEmailAndPassword,
   signOut,
   updateProfile,
@@ -31,6 +32,9 @@ const AuthProvider = ({ children }) => {
   const updateUser = (updatedData) => {
     return updateProfile(auth.currentUser, updatedData);
   };
+  const forgotPassword = (email)=>{
+   return sendPasswordResetEmail(auth, email);
+  }
   const logOut = () => {
     return signOut(auth);
   };
@@ -47,6 +51,7 @@ const AuthProvider = ({ children }) => {
 
   const authData = {
     user,
+    forgotPassword,
     setLoading,
     loading,
     updateUser,

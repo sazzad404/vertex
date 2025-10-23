@@ -13,6 +13,7 @@ import HowItWorks from "../HowItWorks/HowitWorks";
 // Chart.js imports
 import { Chart as ChartJS, CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend } from "chart.js";
 import { Bar } from "react-chartjs-2";
+import BookSession from "../BookSession/BookSession";
 
 ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend);
 
@@ -226,6 +227,7 @@ const CourseDetails = () => {
       <motion.div className="mt-16 w-full">
         <HowItWorks />
       </motion.div>
+      <BookSession></BookSession>
     </main>
   );
 };
