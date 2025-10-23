@@ -2,11 +2,15 @@ import React, { use, useState } from "react";
 import { motion } from "framer-motion";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import { Link } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import { AuthContext } from "../Provider/AuthProvider";
 
 const Login = () => {
   const [form, setForm] = useState({ email: "", password: "" });
+ const [error, setError] = useState("")
+  const location = useLocation()
+  const navigate = useNavigate()
+  console.log(location);
 
   const handleChange = (e) =>
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -21,12 +25,15 @@ const Login = () => {
     LoginUser(email, password)
       .then((result) => {
         const user = result.user;
+
         console.log(user);
+        navigate(`${location.state? location.state : "/home"}`)
       })
       .catch((error) => {
         const errorCode = error.code;
-        const errorMessage = error.message;
-        console.log(errorMessage);
+        // const errorMessage = error.message;
+        // console.log(errorMessage);
+        setError(errorCode)
       });
   };
 
@@ -71,6 +78,9 @@ const Login = () => {
             className="p-3 rounded-lg bg-white/30 placeholder-white text-white focus:outline-none focus:ring-2 focus:ring-indigo-400"
           />
           <p className="text-end cursor-pointer">Forgot password?</p>
+          {
+            error&& <p className="text-sm text-red-500">{error}</p>
+          }
           <button
             type="submit"
             className="w-full py-3 rounded-lg bg-indigo-600 text-white font-semibold hover:bg-indigo-700 transition"

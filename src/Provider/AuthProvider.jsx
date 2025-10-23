@@ -19,9 +19,12 @@ const AuthProvider = ({ children }) => {
 //   console.log(user);
 
   const createUser = (email, password) => {
+    setLoading(true)
     return createUserWithEmailAndPassword(auth, email, password);
+    
   };
   const LoginUser = (email,password)=>{
+     setLoading(true)
    return signInWithEmailAndPassword(auth,email,password)
   }
 
