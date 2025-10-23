@@ -2,9 +2,9 @@ import React from "react";
 import PopulerCourseCard from "../CourseCard/populerCourseCard";
 
 const PopulerSkill = ({ data }) => {
-  console.log(data);
+//   console.log(data);
   const  populerSkills = data.filter(skill=>skill.popular === true)
-  console.log(populerSkills);
+//   console.log(populerSkills);
 
   return (
     <div>

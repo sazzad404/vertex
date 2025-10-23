@@ -11,6 +11,8 @@ import CourseDetails from "./Components/CourseDetails/CourseDetails.jsx";
 import Login from "./Pages/Login.jsx";
 import Register from "./Pages/Register.jsx";
 import AuthLayout from "./Layout/AuthLayout.jsx";
+import AuthProvider from "./Provider/AuthProvider.jsx";
+import PrivateRoute from "./Provider/PrivateRoute.jsx";
 
 const router = createBrowserRouter([
   {
@@ -28,24 +30,29 @@ const router = createBrowserRouter([
         element: <About></About>,
       },
       {
-        path:"/coursedetails",
-        element: <CourseDetails></CourseDetails>
-      }
+        path: "/coursedetails/:skillId",
+        element: (
+          <PrivateRoute>
+            <CourseDetails></CourseDetails>
+          </PrivateRoute>
+        ),
+        loader: () => fetch("/data.json"),
+      },
     ],
   },
   {
     path: "/auth",
     element: <AuthLayout></AuthLayout>,
-    children:[
+    children: [
       {
-        path:"login",
-        element: <Login></Login>
+        path: "login",
+        element: <Login></Login>,
       },
       {
-        path:"register",
-        element: <Register></Register>
-      }
-    ]
+        path: "register",
+        element: <Register></Register>,
+      },
+    ],
   },
   {
     path: "/*",
@@ -55,6 +62,8 @@ const router = createBrowserRouter([
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <RouterProvider router={router} />
+    <AuthProvider>
+      <RouterProvider router={router} />
+    </AuthProvider>
   </StrictMode>
 );

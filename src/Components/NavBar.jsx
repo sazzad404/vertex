@@ -1,9 +1,21 @@
-import React from "react";
+import React, { use } from "react";
 import logo from "../assets/remove.png";
 import { FaUserCircle } from "react-icons/fa";
 import { Link, NavLink } from "react-router";
+import { AuthContext } from "../Provider/AuthProvider";
 
 const NavBar = () => {
+  const { user, logOut } = use(AuthContext);
+
+  const handleLogOut = () => {
+    logOut()
+      .then(() => {
+        alert("You Logged out");
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  };
   const links = (
     <>
       <li>
@@ -48,20 +60,38 @@ const NavBar = () => {
             {links}
           </ul>
         </div>
-        <img
-          class="object-contain h-9"
-          src="https://cdn.rareblocks.xyz/collection/clarity/images/brands/1/logo-vertex.svg"
-          alt=""
-        />
+        <Link to={"/home"}>
+          {" "}
+          <img
+            class="object-contain h-9"
+            src="https://cdn.rareblocks.xyz/collection/clarity/images/brands/1/logo-vertex.svg"
+            alt=""
+          />
+        </Link>
       </div>
       <div className="navbar-center hidden lg:flex">
         <ul className="menu menu-horizontal px-1">{links}</ul>
       </div>
+      <p></p>
       <div className="navbar-end gap-3">
+        <p className="font-semibold">{user && user?.email}</p>
         <FaUserCircle size={30} />
-        <Link to={"/auth/login"} className="font-semibold btn flex items-center bg-yellow-300 rounded-lg text-lg">
-          Log In
-        </Link>
+        {user ? (
+          <Link
+            onClick={handleLogOut}
+            to={"/auth/register"}
+            className="font-semibold btn flex items-center bg-yellow-300 rounded-lg text-lg"
+          >
+            Log Out
+          </Link>
+        ) : (
+          <Link
+            to={"/auth/login"}
+            className="font-semibold btn flex items-center bg-yellow-300 rounded-lg text-lg"
+          >
+            Log In
+          </Link>
+        )}
       </div>
     </div>
   );

@@ -10,20 +10,24 @@
     "description": "Acoustic guitar classes for complete beginners. Learn chords, strumming patterns, and basic songs.",
     "image": "https://i.ibb.co/mrJ6G4Wv/guiter-Lesson.webp",
     "category": "Music",
-    "popular": true
+    "popular": true,
+    "providerImage": "https://i.ibb.co/8gcScQJK/Pattinson.webp",
+    "providerProfile": "https://www.facebook.com/RobbertPattinson/"
   },
   {
     "skillId": 2,
     "skillName": "Spoken English Practice",
-    "providerName": "Sara Hossain",
-    "providerEmail": "sara@skillswap.com",
+    "providerName": "Munzareen Shahid",
+    "providerEmail": "munzareenshahed@skillswap.com",
     "price": 10,
     "rating": 4.6,
     "slotsAvailable": 5,
     "description": "Conversational English sessions for non-native speakers. Improve fluency and pronunciation with real-life topics.",
     "image": "https://i.ibb.co/4gVfjgsC/english-Copursejpg.jpg",
     "category": "Language",
-    "popular": true
+    "popular": true,
+    "providerImage": "https://i.ibb.co/CK61hDWF/munzereen-shahid-logo.jpg",
+    "providerProfile": "https://www.facebook.com/MunzereenShahid/"
   },
   {
     "skillId": 3,
@@ -36,7 +40,8 @@
     "description": "Gentle yoga classes focused on flexibility, relaxation, and breath control. Suitable for all ages.",
     "image": "https://i.ibb.co/27y67Yxt/Yoga.jpg",
     "category": "Health & Fitness",
-    "popular": false
+    "popular": false,
+    "providerImage": "https://i.ibb.co/1fSTJ1W7/pexels-divinetechygirl-1181690.jpg"
   },
   {
     "skillId": 4,
@@ -49,20 +54,23 @@
     "description": "Learn HTML, CSS, and JavaScript to build your first website from scratch. Perfect for beginners.",
     "image": "https://i.ibb.co/MDqVPDJr/webdev.jpg",
     "category": "Technology",
-    "popular": true
+    "popular": true,
+    "providerImage": "https://i.ibb.co/1f92BnFM/unnamed.jpg",
+    "providerProfile": "https://www.facebook.com/JhankarMahbub/"
   },
   {
     "skillId": 5,
     "skillName": "Photography Basics",
-    "providerName": "Nadia Rahman",
-    "providerEmail": "nadia@skillswap.com",
+    "providerName": "Nahid Rahman",
+    "providerEmail": "nahid@skillswap.com",
     "price": 18,
     "rating": 4.5,
     "slotsAvailable": 6,
     "description": "Understand lighting, composition, and camera settings to take professional-quality photos.",
     "image": "https://i.ibb.co/Kj2bBQ3H/photgraphy.jpg",
     "category": "Art",
-    "popular": false
+    "popular": false,
+    "providerImage": "https://i.ibb.co/Kj2bBQ3H/photgraphy.jpg"
   },
   {
     "skillId": 6,
@@ -75,6 +83,7 @@
     "description": "Learn to cook delicious home-style meals and traditional dishes with simple ingredients.",
     "image": "https://i.ibb.co/7dPsGGt0/cooking.jpg",
     "category": "Culinary",
-    "popular": false
+    "popular": false,
+    "providerImage": "https://i.ibb.co/p9PkHrX/famous-chefs-jamie-oliver.jpg"
   }
 ]

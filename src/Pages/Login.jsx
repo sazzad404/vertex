@@ -1,26 +1,37 @@
-import React, { useState } from "react";
+import React, { use, useState } from "react";
 import { motion } from "framer-motion";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { Link } from "react-router";
+import { AuthContext } from "../Provider/AuthProvider";
 
-const LoginWithBackground = () => {
+const Login = () => {
   const [form, setForm] = useState({ email: "", password: "" });
 
   const handleChange = (e) =>
     setForm({ ...form, [e.target.name]: e.target.value });
 
-  const handleSubmit = (e) => {
+  const { LoginUser } = use(AuthContext);
+
+  const handleLogin = (e) => {
     e.preventDefault();
-    toast.success("Logged in successfully!");
-    setForm({ email: "", password: "" });
+    const form = e.target;
+    const email = form.email.value;
+    const password = form.password.value;
+    LoginUser(email, password)
+      .then((result) => {
+        const user = result.user;
+        console.log(user);
+      })
+      .catch((error) => {
+        const errorCode = error.code;
+        const errorMessage = error.message;
+        console.log(errorMessage);
+      });
   };
 
   return (
     <div className="relative w-screen h-screen flex justify-center items-center overflow-hidden">
-      {/* -----------------------------
-        Background Image
-        এখানে তোমার দেওয়া image link বসানো হয়েছে
-      ------------------------------- */}
       <div
         className="absolute w-full h-full  object-cover bg-center z-0"
         style={{
@@ -29,10 +40,8 @@ const LoginWithBackground = () => {
         }}
       />
 
-      {/* Overlay (darken + blur) */}
       <div className="absolute w-full h-full bg-black/40 backdrop-blur-sm z-5"></div>
 
-      {/* Form Container */}
       <motion.div
         initial={{ opacity: 0, y: -50 }}
         animate={{ opacity: 1, y: 0 }}
@@ -42,7 +51,7 @@ const LoginWithBackground = () => {
         <h2 className="text-2xl font-bold text-white mb-6 text-center">
           Login
         </h2>
-        <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+        <form onSubmit={handleLogin} className="flex flex-col gap-4">
           <input
             type="email"
             name="email"
@@ -61,12 +70,22 @@ const LoginWithBackground = () => {
             required
             className="p-3 rounded-lg bg-white/30 placeholder-white text-white focus:outline-none focus:ring-2 focus:ring-indigo-400"
           />
+          <p className="text-end cursor-pointer">Forgot password?</p>
           <button
             type="submit"
             className="w-full py-3 rounded-lg bg-indigo-600 text-white font-semibold hover:bg-indigo-700 transition"
           >
             Login
           </button>
+          <p className="font-semibold">
+            Don't have an account?{" "}
+            <Link
+              to={"/auth/register"}
+              className="hover:text-indigo-800 text-indigo-600 cursor-pointer transition-colors duration-300 underlineellow-400"
+            >
+              Sign Up
+            </Link>
+          </p>
         </form>
       </motion.div>
 
@@ -76,4 +95,4 @@ const LoginWithBackground = () => {
   );
 };
 
-export default LoginWithBackground;
+export default Login;
