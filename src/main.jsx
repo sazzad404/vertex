@@ -15,6 +15,7 @@ import AuthProvider from "./Provider/AuthProvider.jsx";
 import PrivateRoute from "./Provider/PrivateRoute.jsx";
 import Loader from "./Components/Loader/Loader.jsx";
 import LoaderCircle from "./Components/Loader/LoaderCircle.jsx";
+import Error from "./Components/Error/Error.jsx";
 
 const router = createBrowserRouter([
   {
@@ -63,7 +64,7 @@ const router = createBrowserRouter([
   },
   {
     path: "/*",
-    element: <h2>Error</h2>,
+    element: <Error></Error>,
   },
 ]);
 
