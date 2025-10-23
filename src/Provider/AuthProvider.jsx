@@ -6,6 +6,7 @@ import {
   onAuthStateChanged,
   signInWithEmailAndPassword,
   signOut,
+  updateProfile,
 } from "firebase/auth";
 import app from "../Firebase/firebase.config";
 
@@ -14,20 +15,22 @@ export const AuthContext = createContext();
 const auth = getAuth(app);
 const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
-  const [loading, setLoading]= useState(true)
+  const [loading, setLoading] = useState(true);
 
-//   console.log(user);
+    console.log(user);
 
   const createUser = (email, password) => {
-    setLoading(true)
+    setLoading(true);
     return createUserWithEmailAndPassword(auth, email, password);
-    
   };
-  const LoginUser = (email,password)=>{
-     setLoading(true)
-   return signInWithEmailAndPassword(auth,email,password)
-  }
+  const LoginUser = (email, password) => {
+    setLoading(true);
+    return signInWithEmailAndPassword(auth, email, password);
+  };
 
+  const updateUser = (updatedData) => {
+    return updateProfile(auth.currentUser, updatedData);
+  };
   const logOut = () => {
     return signOut(auth);
   };
@@ -35,7 +38,7 @@ const AuthProvider = ({ children }) => {
   useEffect(() => {
     const unsubscirbe = onAuthStateChanged(auth, (user) => {
       setUser(user);
-      setLoading(false)
+      setLoading(false);
     });
     return () => {
       unsubscirbe();
@@ -46,6 +49,7 @@ const AuthProvider = ({ children }) => {
     user,
     setLoading,
     loading,
+    updateUser,
     logOut,
     LoginUser,
     setUser,

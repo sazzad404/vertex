@@ -2,39 +2,57 @@ import React, { use, useState } from "react";
 import { motion } from "framer-motion";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { AuthContext } from "../Provider/AuthProvider";
 import { getStorage, ref, uploadBytes, getDownloadURL } from "firebase/storage";
 import { getAuth, updateProfile } from "firebase/auth";
 
 const Register = () => {
-  const [form, setForm] = useState({ name: "", email: "", password: "", photo:''});
+  const [nameError, setNameError] = useState("");
+  const [form, setForm] = useState({
+    name: "",
+    email: "",
+    password: "",
+    photo: "",
+  });
+  const navigate = useNavigate()
 
-
-  const { createUser, setUser } = use(AuthContext);
+  const { createUser, setUser, updateUser } = use(AuthContext);
 
   const handleChange = (e) =>
     setForm({ ...form, [e.target.name]: e.target.value });
-
- 
 
   const handleRegister = (e) => {
     e.preventDefault();
     // console.log(e.target);
     const form = e.target;
     const name = form.name.value;
+    const photo = form.photo.value;
+    console.log(photo);
+    if (name.length < 5) {
+      setNameError("Name should be more than 5 character");
+      return;
+    } else {
+      setNameError("");
+    }
     const email = form.email.value;
     const password = form.password.value;
-   
-
-   
 
     // console.log(name, email, password);
     createUser(email, password)
       .then((result) => {
         const user = result.user;
         console.log(user);
-        setUser(user)
+        updateUser({ displayName: name, photoUrl: photo })
+          .then(() => {
+            setUser({ ...user, displayName: name, photoUrl: photo });
+            navigate("/home")
+            
+          })
+          .catch((error) => {
+            console.log(error);
+            setUser(user)
+          });
       })
       .catch((error) => {
         const errorCode = error.code;
@@ -65,8 +83,6 @@ const Register = () => {
           Sign Up
         </h2>
         <form onSubmit={handleRegister} className="flex flex-col gap-4">
-         
-
           {/* Form Fields */}
           <input
             type="text"
@@ -77,6 +93,7 @@ const Register = () => {
             required
             className="p-3 rounded-lg bg-white/30 placeholder-white text-white focus:outline-none focus:ring-2 focus:ring-indigo-400"
           />
+          {nameError && <p className=" text-sm text-red-400">{nameError}</p>}
           <input
             type="text"
             name="photo"
