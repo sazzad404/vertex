@@ -15,7 +15,7 @@ const Register = () => {
     password: "",
     photo: "",
   });
-  const navigate = useNavigate()
+  const navigate = useNavigate();
 
   const { createUser, setUser, updateUser } = use(AuthContext);
 
@@ -43,15 +43,14 @@ const Register = () => {
       .then((result) => {
         const user = result.user;
         console.log(user);
-        updateUser({ displayName: name, photoUrl: photo })
+        updateUser({ displayName: name, photoURL: photo })
           .then(() => {
-            setUser({ ...user, displayName: name, photoUrl: photo });
-            navigate("/home")
-            
+            setUser({ ...user, displayName: name, photoURL: photo });
+            navigate("/home");
           })
           .catch((error) => {
             console.log(error);
-            setUser(user)
+            setUser(user);
           });
       })
       .catch((error) => {

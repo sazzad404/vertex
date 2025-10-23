@@ -73,10 +73,18 @@ const NavBar = () => {
         <ul className="menu menu-horizontal px-1">{links}</ul>
       </div>
       <p></p>
-      <div className="navbar-end gap-3">
-        
-        {user ? <img className="rounded-full w-12 h-12 object-cover" src={user.photoUrl}></img> : <FaUserCircle size={30} />}
-        <p className="font-semibold">{user && user?.email}</p>
+      <div className="navbar-end  gap-3">
+        {user ? (
+          <img
+            alt={user.displayName}
+            title={user.displayName}
+            className="rounded-full w-12 h-12 object-cover"
+            src={user.photoURL}
+          ></img>
+        ) : (
+          <FaUserCircle size={30} />
+        )}
+        <p className="font-semibold hidden md:block">{user && user?.email}</p>
         {user ? (
           <Link
             onClick={handleLogOut}
