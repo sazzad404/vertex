@@ -1,5 +1,7 @@
-import React, { useState, useEffect, useRef } from "react";
-
+import React, { useState, useEffect, useRef, use } from "react";
+import { FcGoogle } from "react-icons/fc";
+import { FaGithub } from "react-icons/fa";
+import { AuthContext } from "../../Provider/AuthProvider";
 export default function Banner() {
   const slides = [
     "https://i.ibb.co/MDqVPDJr/webdev.jpg",
@@ -14,6 +16,7 @@ export default function Banner() {
   const [current, setCurrent] = useState(0);
   const slideInterval = useRef(null);
 
+  const {googleAuthProvider}= use(AuthContext)
 
   const nextSlide = () => {
     setCurrent((prev) => (prev + 1) % slides.length);
@@ -27,22 +30,31 @@ export default function Banner() {
     setCurrent(index);
   };
 
-
   useEffect(() => {
-    slideInterval.current = setInterval(nextSlide, 3000); 
+    slideInterval.current = setInterval(nextSlide, 3000);
     return () => clearInterval(slideInterval.current);
   }, []);
 
-
   const pauseSlide = () => clearInterval(slideInterval.current);
-  const resumeSlide = () => (slideInterval.current = setInterval(nextSlide, 3000));
+  const resumeSlide = () =>
+    (slideInterval.current = setInterval(nextSlide, 3000));
+
+  const handleSignInWithGoogle=()=>{
+    googleAuthProvider()
+    .then(result =>{
+      const user = result.user;
+      console.log(user);
+    })
+    .catch(error=>{
+      console.log(error);
+    })
+  }
 
   return (
     <div className="bg-white text-center lg:text-left">
       <section className="bg-[#FCF8F1] bg-opacity-30 py-10 sm:py-16 lg:py-24">
         <div className="px-4 mx-auto max-w-7xl sm:px-6 lg:px-8">
           <div className="grid items-center grid-cols-1 gap-12 lg:grid-cols-2">
-    
             <div>
               <p className="text-base font-semibold tracking-wider text-blue-600 uppercase">
                 A social media for learners
@@ -54,35 +66,18 @@ export default function Banner() {
                 Grow your career fast with right mentor.
               </p>
 
-              <a
-                href="#"
-                className="inline-flex items-center px-6 py-4 mt-8 font-semibold text-black transition-all duration-200 bg-yellow-300 rounded-full lg:mt-16 hover:bg-yellow-400 focus:bg-yellow-400"
-              >
-                Join for free
-                <svg
-                  className="w-6 h-6 ml-2 -mr-2"
-                  xmlns="http://www.w3.org/2000/svg"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth="1.5"
-                    d="M13 9l3 3m0 0l-3 3m3-3H8m13 0a9 9 0 11-18 0 9 9 0 0118 0z"
-                  />
-                </svg>
-              </a>
+              <button onClick={handleSignInWithGoogle} className="btn 		px-10 py-8   items-center  mt-8 font-semibold text-black transition-all duration-200 bg-yellow-300 rounded-full lg:mt-16 hover:bg-yellow-400 focus:bg-yellow-400">
+                <p className="flex gap-2 items-center text-xl">
+                  <FcGoogle size={24} /> Login with Google
+                </p>
+              </button>
 
-              <p className="mt-5 text-gray-600">
-                Already joined us?{" "}
-                <a
-                  href="#"
-                  className="text-black transition-all duration-200 hover:underline"
-                >
-                  Log in
-                </a>
+              <p className="mt-5  text-gray-600">
+                <button className="btn px-10 py-8 rounded-4xl bg-black text-white border-black">
+                 
+                
+                  <p className="text-xl flex items-center gap-2"> <FaGithub size={24} />Login with GitHub</p>
+                </button>
               </p>
             </div>
 
@@ -91,7 +86,6 @@ export default function Banner() {
               onMouseEnter={pauseSlide}
               onMouseLeave={resumeSlide}
             >
-              
               <div
                 className="flex transition-transform duration-1000 ease-in-out h-full"
                 style={{ transform: `translateX(-${current * 100}%)` }}
@@ -107,7 +101,6 @@ export default function Banner() {
                 ))}
               </div>
 
-        
               <button
                 onClick={prevSlide}
                 className="absolute top-1/2 left-4 transform -translate-y-1/2 bg-white p-3 rounded-full shadow-xl hover:bg-yellow-300 transition"
@@ -120,7 +113,6 @@ export default function Banner() {
               >
                 ❯
               </button>
-
 
               <div className="absolute bottom-4 left-1/2 transform -translate-x-1/2 flex space-x-3">
                 {slides.map((_, index) => (
@@ -136,7 +128,6 @@ export default function Banner() {
                 ))}
               </div>
             </div>
-         
           </div>
         </div>
       </section>

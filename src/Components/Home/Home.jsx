@@ -5,6 +5,7 @@ import { useLoaderData } from 'react-router';
 import PopulerSkill from '../PopulerSkill/PopulerSkill';
 import TopRatedProviders from '../TopRatedProviders/TopRatedProviders';
 import HowItWorks from '../HowItWorks/HowitWorks';
+import SponsorMarquee from '../Sponsor/Sponsor';
 
 const Home = () => {
     const data = useLoaderData()
@@ -17,6 +18,7 @@ const Home = () => {
             <TopRatedProviders></TopRatedProviders>
             <HowItWorks></HowItWorks>
            <Category data={data}></Category>
+           <SponsorMarquee></SponsorMarquee>
         </div>
     );
 };

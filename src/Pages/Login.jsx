@@ -4,10 +4,14 @@ import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { Link, useLocation, useNavigate } from "react-router";
 import { AuthContext } from "../Provider/AuthProvider";
+import { FaRegEye } from "react-icons/fa";
+
+import { FaRegEyeSlash } from "react-icons/fa";
 
 const Login = () => {
   const [form, setForm] = useState({ email: "", password: "" });
   const [error, setError] = useState("");
+  const [view, setView] = useState(false);
   const emailRef = useRef(null);
 
   const location = useLocation();
@@ -18,8 +22,6 @@ const Login = () => {
     setForm({ ...form, [e.target.name]: e.target.value });
 
   const { LoginUser, forgotPassword } = use(AuthContext);
-
-
 
   const handleLogin = (e) => {
     e.preventDefault();
@@ -43,15 +45,19 @@ const Login = () => {
   };
   const handleForgotPassword = () => {
     // console.log("forgot pas", emailRef.current);
-    const email = emailRef.current.value
+    const email = emailRef.current.value;
     forgotPassword(email)
       .then((result) => {
         console.log(result);
-        alert("check your mail")
+        alert("check your mail");
       })
       .catch((error) => {
         console.log(error);
       });
+  };
+  const handleView = () => {
+    // console.log("Clickkk");
+    setView(!view);
   };
 
   return (
@@ -87,7 +93,7 @@ const Login = () => {
             className="p-3 rounded-lg bg-white/30 placeholder-white text-white focus:outline-none focus:ring-2 focus:ring-indigo-400"
           />
           <input
-            type="password"
+            type={`${view ? "text" : "password"}`}
             name="password"
             value={form.password}
             onChange={handleChange}
@@ -95,6 +101,21 @@ const Login = () => {
             required
             className="p-3 rounded-lg bg-white/30 placeholder-white text-white focus:outline-none focus:ring-2 focus:ring-indigo-400"
           />
+          {/* viewww */}
+          {view ? (
+            <FaRegEyeSlash
+              size={24}
+              className="relative bottom-13 cursor-pointer left-88"
+              onClick={handleView}
+            />
+          ) : (
+            <FaRegEye
+              size={24}
+              className="relative bottom-13 cursor-pointer left-88"
+              onClick={handleView}
+            />
+          )}
+
           <p onClick={handleForgotPassword} className="text-end cursor-pointer">
             Forgot password?
           </p>
