@@ -28,7 +28,7 @@ const Register = () => {
     const form = e.target;
     const name = form.name.value;
     const photo = form.photo.value;
-    console.log(photo);
+    // console.log(photo);
     if (name.length < 5) {
       setNameError("Name should be more than 5 character");
       return;

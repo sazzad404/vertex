@@ -8,7 +8,7 @@ const PrivateRoute = ({ children }) => {
 
   const location = useLocation();
 
-  console.log(loading);
+//   console.log(loading);
   if(loading){
     return <Loader></Loader>
   }
