@@ -1,5 +1,5 @@
 import React, { use } from "react";
-import logo from "../assets/remove.png";
+
 import { FaUserCircle } from "react-icons/fa";
 import { Link, NavLink } from "react-router";
 import { AuthContext } from "../Provider/AuthProvider";

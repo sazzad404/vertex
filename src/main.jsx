@@ -13,6 +13,8 @@ import Register from "./Pages/Register.jsx";
 import AuthLayout from "./Layout/AuthLayout.jsx";
 import AuthProvider from "./Provider/AuthProvider.jsx";
 import PrivateRoute from "./Provider/PrivateRoute.jsx";
+import Loader from "./Components/Loader/Loader.jsx";
+import LoaderCircle from "./Components/Loader/LoaderCircle.jsx";
 
 const router = createBrowserRouter([
   {
@@ -23,6 +25,7 @@ const router = createBrowserRouter([
         index: true,
         path: "/home",
         loader: () => fetch("/data.json"),
+        hydrateFallbackElement: <LoaderCircle></LoaderCircle>,
         element: <Home></Home>,
       },
       {
@@ -37,6 +40,7 @@ const router = createBrowserRouter([
           </PrivateRoute>
         ),
         loader: () => fetch("/data.json"),
+        hydrateFallbackElement: <LoaderCircle></LoaderCircle>,
       },
     ],
   },
