@@ -239,7 +239,7 @@ const Register = () => {
           className="mt-6 w-full py-3 bg-white text-black font-semibold cursor-pointer rounded-md flex items-center justify-center gap-2 shadow-md hover:bg-gray-100 transition-all"
         >
           <FcGoogle size={24} />
-          Sign up with Google
+         Log in with Google
         </motion.button>
         <motion.button
           whileHover={{ scale: 1.03 }}
