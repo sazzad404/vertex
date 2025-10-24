@@ -82,18 +82,19 @@ const NavBar = () => {
       </div>
       <p></p>
       <div className="navbar-end  gap-3">
-        <Link to={"/profile"}>
-          {user ? (
+        {user ? (
+          <Link to={"/profile"}>
             <img
               alt={user.displayName}
               title={user.displayName}
               className="rounded-full w-12 h-12 object-cover"
               src={user.photoURL}
             ></img>
-          ) : (
-            <FaUserCircle size={30} />
-          )}
-        </Link>
+          </Link>
+        ) : (
+          <FaUserCircle size={30} />
+        )}
+
         {/* <p className="font-semibold hidden md:block">{user && <button className="btn bg-black text-white rounded-lg">Your Profile</button>}</p> */}
         {user ? (
           <Link
