@@ -49,6 +49,8 @@ const AuthProvider = ({ children }) => {
     return signInWithPopup(auth, googleProvider);
   };
 
+ 
+
   useEffect(() => {
     const unsubscirbe = onAuthStateChanged(auth, (user) => {
       setUser(user);

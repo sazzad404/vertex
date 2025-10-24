@@ -16,6 +16,8 @@ import PrivateRoute from "./Provider/PrivateRoute.jsx";
 import Loader from "./Components/Loader/Loader.jsx";
 import LoaderCircle from "./Components/Loader/LoaderCircle.jsx";
 import Error from "./Components/Error/Error.jsx";
+import Profile from "./Components/Profile/Profile.jsx";
+import UpdateProfile from "./Components/Profile/UpdateProfile.jsx";
 
 const router = createBrowserRouter([
   {
@@ -46,6 +48,14 @@ const router = createBrowserRouter([
         loader: () => fetch("/data.json"),
         hydrateFallbackElement: <LoaderCircle></LoaderCircle>,
       },
+      {
+        path:"/profile",
+        element: <Profile></Profile>
+      },
+      {
+        path: "/updateprofile",
+        element: <UpdateProfile></UpdateProfile>
+      }
     ],
   },
   {

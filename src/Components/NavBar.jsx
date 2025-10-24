@@ -27,9 +27,17 @@ const NavBar = () => {
       <li>
         <NavLink to={"/about"}>
           {" "}
-          <p className="font-semibold text-lg">about</p>
+          <p className="font-semibold text-lg">About</p>
         </NavLink>
       </li>
+      {user && (
+        <li>
+          <NavLink to={"/profile"}>
+            {" "}
+            <p className="font-semibold text-lg">Profile</p>
+          </NavLink>
+        </li>
+      )}
     </>
   );
   return (
@@ -74,17 +82,19 @@ const NavBar = () => {
       </div>
       <p></p>
       <div className="navbar-end  gap-3">
-        {user ? (
-          <img
-            alt={user.displayName}
-            title={user.displayName}
-            className="rounded-full w-12 h-12 object-cover"
-            src={user.photoURL}
-          ></img>
-        ) : (
-          <FaUserCircle size={30} />
-        )}
-        <p className="font-semibold hidden md:block">{user && user?.email}</p>
+        <Link to={"/profile"}>
+          {user ? (
+            <img
+              alt={user.displayName}
+              title={user.displayName}
+              className="rounded-full w-12 h-12 object-cover"
+              src={user.photoURL}
+            ></img>
+          ) : (
+            <FaUserCircle size={30} />
+          )}
+        </Link>
+        {/* <p className="font-semibold hidden md:block">{user && <button className="btn bg-black text-white rounded-lg">Your Profile</button>}</p> */}
         {user ? (
           <Link
             onClick={handleLogOut}

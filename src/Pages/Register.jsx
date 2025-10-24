@@ -1,15 +1,13 @@
-import React, { use, useState } from "react";
+import React, { useContext, useState } from "react";
 import { motion } from "framer-motion";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import { Link, useNavigate } from "react-router";
 import { AuthContext } from "../Provider/AuthProvider";
-import { getStorage, ref, uploadBytes, getDownloadURL } from "firebase/storage";
-import { getAuth, updateProfile } from "firebase/auth";
 import { FcGoogle } from "react-icons/fc";
-import { FaRegEye } from "react-icons/fa";
+import { FaRegEye, FaRegEyeSlash } from "react-icons/fa";
 
-import { FaRegEyeSlash } from "react-icons/fa";
+
 
 const Register = () => {
   const [nameError, setNameError] = useState("");
@@ -19,195 +17,185 @@ const Register = () => {
     password: "",
     photo: "",
   });
+  
   const [view, setView] = useState(false);
   const navigate = useNavigate();
 
   const { createUser, setUser, updateUser, googleAuthProvider } =
-    use(AuthContext);
+    useContext(AuthContext);
 
   const handleChange = (e) =>
     setForm({ ...form, [e.target.name]: e.target.value });
 
+  const handleView = () => setView(!view);
+
   const handleRegister = (e) => {
     e.preventDefault();
-    // console.log(e.target);
-    const form = e.target;
-    const name = form.name.value;
-    const photo = form.photo.value;
-    console.log(photo);
+    const name = form.name;
     if (name.length < 5) {
-      setNameError("Name should be more than 5 character");
+      setNameError("Name should be more than 5 characters");
       return;
-    } else {
-      setNameError("");
-    }
-    const email = form.email.value;
-    const password = form.password.value;
+    } else setNameError("");
 
-    // console.log(name, email, password);
-    createUser(email, password)
+    createUser(form.email, form.password)
       .then((result) => {
         const user = result.user;
-        console.log(user);
-        updateUser({ displayName: name, photoURL: photo })
+        updateUser({ displayName: form.name, photoURL: form.photo })
           .then(() => {
-            setUser({ ...user, displayName: name, photoURL: photo });
+            setUser({ ...user, displayName: form.name, photoURL: form.photo });
+            toast.success("Account created successfully 🎉");
             navigate("/home");
           })
-          .catch((error) => {
-            console.log(error);
-            setUser(user);
-          });
+          .catch((err) => console.log(err));
       })
-      .catch((error) => {
-        const errorCode = error.code;
-        const errorMessage = error.message;
-        console.log(errorMessage);
+      .catch((err) => {
+        toast.error(err.message);
+        console.log(err);
       });
   };
+
   const handleSignInWithGoogle = () => {
     googleAuthProvider()
       .then((result) => {
-        const user = result.user;
-        console.log(user);
+        toast.success("Logged in with Google 🎉");
         navigate("/home");
       })
-      .catch((error) => {
-        console.log(error);
-      });
+      .catch((err) => console.log(err));
   };
 
-  const handleView = () => {
-    // console.log("Clickkk");
-    setView(!view);
-  };
   return (
-    <div className="relative w-screen h-screen  flex justify-center items-center overflow-hidden">
+    <div className="relative w-screen h-screen flex justify-center items-center bg-gray-900 overflow-hidden">
       <div
-        className="absolute w-full h-full object-cover bg-center z-0"
+        className="absolute w-full h-full bg-center bg-cover z-0"
         style={{
           backgroundImage:
             "url('https://i.ibb.co/B2cGVhgL/pexels-josh-hild-1270765-2448749.jpg')",
         }}
       />
-
-      <div className="absolute w-full h-full bg-black/40 backdrop-blur-sm z-5"></div>
+      <div className="absolute w-full h-full bg-black/50 backdrop-blur-sm z-0" />
 
       <motion.div
         initial={{ opacity: 0, y: -50 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 1 }}
-        className="relative z-10 w-full max-w-md bg-white/20 backdrop-blur-md rounded-3xl p-8 shadow-2xl"
+        className="relative z-10 w-full max-w-md bg-white/10 backdrop-blur-lg rounded-3xl p-10 shadow-2xl"
       >
-        <h2 className="text-2xl font-bold text-white mb-6 text-center">
+        <motion.h2
+          className="text-3xl font-bold text-white text-center mb-6"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1, delay: 0.2 }}
+        >
           Sign Up
-        </h2>
-        <form onSubmit={handleRegister} className="flex flex-col gap-4">
-          {/* Form Fields */}
-          <input
-            type="text"
-            name="name"
-            value={form.name}
-            onChange={handleChange}
-            placeholder="Name"
-            required
-            className="p-3 rounded-lg bg-white/30 placeholder-white text-white focus:outline-none focus:ring-2 focus:ring-indigo-400"
-          />
-          {nameError && <p className=" text-sm text-red-400">{nameError}</p>}
-          <input
-            type="text"
-            name="photo"
-            value={form.photo}
-            onChange={handleChange}
-            placeholder="Photo URL"
-            required
-            className="p-3 rounded-lg bg-white/30 placeholder-white text-white focus:outline-none focus:ring-2 focus:ring-indigo-400"
-          />
-          <input
-            type="email"
-            name="email"
-            value={form.email}
-            onChange={handleChange}
-            placeholder="Email"
-            required
-            className="p-3 rounded-lg bg-white/30 placeholder-white text-white focus:outline-none focus:ring-2 focus:ring-indigo-400"
-          />
-          <input
-            type={`${view ? "text" : "password"}`}
-            name="password"
-            value={form.password}
-            onChange={handleChange}
-            placeholder="Password"
-            required
-            className="p-3 rounded-lg bg-white/30 placeholder-white text-white focus:outline-none focus:ring-2 focus:ring-indigo-400"
-          />
+        </motion.h2>
 
-          {/* viewww */}
-          {view ? (
-            <FaRegEyeSlash
-              size={24}
-              className="relative bottom-13 cursor-pointer left-88"
-              onClick={handleView}
+        <form onSubmit={handleRegister} className="flex flex-col gap-5">
+          {/* Name */}
+          <fieldset className="flex flex-col">
+            <legend className="text-sm text-indigo-300 uppercase tracking-wide">
+              Full Name
+            </legend>
+            <input
+              type="text"
+              name="name"
+              value={form.name}
+              onChange={handleChange}
+              placeholder="Your full name"
+              required
+              className="p-3 rounded-md bg-white/20 text-white placeholder-white focus:outline-none focus:ring-2 focus:ring-indigo-400"
             />
-          ) : (
-            <FaRegEye
-              size={24}
-              className="relative bottom-13 cursor-pointer left-88"
-              onClick={handleView}
-            />
-          )}
+            {nameError && <p className="text-red-400 text-sm mt-1">{nameError}</p>}
+          </fieldset>
 
-          <button
+          {/* Photo URL */}
+          <fieldset className="flex flex-col">
+            <legend className="text-sm text-indigo-300 uppercase tracking-wide">
+              Profile Photo URL
+            </legend>
+            <input
+              type="text"
+              name="photo"
+              value={form.photo}
+              onChange={handleChange}
+              placeholder="Photo URL"
+              required
+              className="p-3 rounded-md bg-white/20 text-white placeholder-white focus:outline-none focus:ring-2 focus:ring-indigo-400"
+            />
+          </fieldset>
+
+          {/* Email */}
+          <fieldset className="flex flex-col">
+            <legend className="text-sm text-indigo-300 uppercase tracking-wide">
+              Email
+            </legend>
+            <input
+              type="email"
+              name="email"
+              value={form.email}
+              onChange={handleChange}
+              placeholder="Your email"
+              required
+              className="p-3 rounded-md bg-white/20 text-white placeholder-white focus:outline-none focus:ring-2 focus:ring-indigo-400"
+            />
+          </fieldset>
+
+          {/* Password */}
+          <fieldset className="flex flex-col relative">
+            <legend className="text-sm text-indigo-300 uppercase tracking-wide">
+              Password
+            </legend>
+            <input
+              type={view ? "text" : "password"}
+              name="password"
+              value={form.password}
+              onChange={handleChange}
+              placeholder="Password"
+              required
+              className="p-3 rounded-md bg-white/20 text-white placeholder-white focus:outline-none focus:ring-2 focus:ring-indigo-400"
+            />
+            <span
+              className="absolute right-3 top-3 cursor-pointer text-white"
+              onClick={handleView}
+            >
+              {view ? <FaRegEyeSlash size={22} /> : <FaRegEye size={22} />}
+            </span>
+          </fieldset>
+
+          <motion.button
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
             type="submit"
-            className="w-full py-3 rounded-lg bg-indigo-600 text-white font-semibold hover:bg-indigo-700 transition"
+            className="w-full py-3 rounded-md bg-indigo-600 text-white font-semibold hover:bg-indigo-700 transition-shadow shadow-md"
           >
             Sign Up
-          </button>
-          <p className="font-semibold">
+          </motion.button>
+
+          <p className="text-center text-white">
             Already have an account?{" "}
             <Link
               to={"/auth/login"}
-              className="hover:text-indigo-800 text-indigo-600 cursor-pointer transition-colors duration-300 underlineellow-400"
+              className="text-indigo-400 hover:text-indigo-200 underline transition-colors"
             >
               Login
             </Link>
           </p>
         </form>
-        <hr className="mt-8 border-gray-200" />
-        <p className="text-center mb-2">or</p>
-        <button
+
+        <div className="mt-6 flex items-center justify-center gap-2 text-white">
+          <hr className="w-16 border-gray-400/40" />
+          <span>OR</span>
+          <hr className="w-16 border-gray-400/40" />
+        </div>
+
+        <motion.button
           onClick={handleSignInWithGoogle}
-          className="btn bg-white w-full rounded-lg text-black border-[#e5e5e5]"
+          whileHover={{ scale: 1.03 }}
+          whileTap={{ scale: 0.95 }}
+          className="mt-6 w-full py-3 bg-white text-black font-semibold rounded-md flex items-center justify-center gap-2 shadow-md hover:bg-gray-100 transition-all"
         >
-          <svg
-            aria-label="Google logo"
-            width="16"
-            height="16"
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 512 512"
-          >
-            <g>
-              <path d="m0 0H512V512H0" fill="#fff"></path>
-              <path
-                fill="#34a853"
-                d="M153 292c30 82 118 95 171 60h62v48A192 192 0 0190 341"
-              ></path>
-              <path
-                fill="#4285f4"
-                d="m386 400a140 175 0 0053-179H260v74h102q-7 37-38 57"
-              ></path>
-              <path
-                fill="#fbbc02"
-                d="m90 341a208 200 0 010-171l63 49q-12 37 0 73"
-              ></path>
-              <path
-                fill="#ea4335"
-                d="m153 219c22-69 116-109 179-50l55-54c-78-75-230-72-297 55"
-              ></path>
-            </g>
-          </svg>
+          <FcGoogle size={24} />
           Sign up with Google
-        </button>
+        </motion.button>
       </motion.div>
 
       <ToastContainer position="top-center" />
