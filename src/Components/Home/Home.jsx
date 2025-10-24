@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import Banner from '../banner/Banner';
 import Category from '../category/Category';
 import { useLoaderData } from 'react-router';
@@ -9,6 +9,9 @@ import SponsorMarquee from '../Sponsor/Sponsor';
 
 const Home = () => {
     const data = useLoaderData()
+    useEffect(()=>{
+        window.scroll(0,0)
+    }, [])
     // console.log(data);
     return (
         <div>

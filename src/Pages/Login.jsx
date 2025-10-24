@@ -1,4 +1,4 @@
-import React, { useContext, useRef, useState } from "react";
+import React, { useContext, useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -11,6 +11,10 @@ const Login = () => {
   const [error, setError] = useState("");
   const [view, setView] = useState(false);
   const emailRef = useRef(null);
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
   const location = useLocation();
   const navigate = useNavigate();
@@ -47,7 +51,6 @@ const Login = () => {
 
   return (
     <div className="relative w-screen h-screen flex justify-center items-center overflow-hidden">
-
       <div
         className="absolute w-full h-full z-0"
         style={{
@@ -60,7 +63,6 @@ const Login = () => {
       />
       <div className="absolute w-full h-full bg-black/50 backdrop-blur-sm z-0"></div>
 
-    
       <motion.div
         initial={{ opacity: 0, y: -50 }}
         animate={{ opacity: 1, y: 0 }}

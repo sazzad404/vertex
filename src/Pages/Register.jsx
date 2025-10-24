@@ -1,4 +1,4 @@
-import React, { useContext, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
@@ -18,6 +18,11 @@ const Register = () => {
     photo: "",
   });
   const [view, setView] = useState(false);
+
+  useEffect(() => {
+  window.scrollTo(0, 0);
+}, []);
+
   const navigate = useNavigate();
 
   const {

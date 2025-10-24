@@ -11,16 +11,34 @@ import "animate.css";
 import HowItWorks from "../HowItWorks/HowitWorks";
 
 // Chart.js imports
-import { Chart as ChartJS, CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend } from "chart.js";
+import {
+  Chart as ChartJS,
+  CategoryScale,
+  LinearScale,
+  BarElement,
+  Title,
+  Tooltip,
+  Legend,
+} from "chart.js";
 import { Bar } from "react-chartjs-2";
 import BookSession from "../BookSession/BookSession";
 
-ChartJS.register(CategoryScale, LinearScale, BarElement, Title, Tooltip, Legend);
+ChartJS.register(
+  CategoryScale,
+  LinearScale,
+  BarElement,
+  Title,
+  Tooltip,
+  Legend
+);
 
 const CourseDetails = () => {
   const [course, setCourse] = useState({});
   const data = useLoaderData();
   const { skillId } = useParams();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
 
   useEffect(() => {
     const courseDetails = data.find(
@@ -31,9 +49,17 @@ const CourseDetails = () => {
 
   const feedbacks = [
     { name: "John Doe", rating: 5, comment: "Amazing course! Learnt so much." },
-    { name: "Jane Smith", rating: 4, comment: "Instructor was clear and friendly." },
+    {
+      name: "Jane Smith",
+      rating: 4,
+      comment: "Instructor was clear and friendly.",
+    },
     { name: "Michael Brown", rating: 5, comment: "Perfect for beginners!" },
-    { name: "Emily Johnson", rating: 4, comment: "Enjoyed the course content." },
+    {
+      name: "Emily Johnson",
+      rating: 4,
+      comment: "Enjoyed the course content.",
+    },
   ];
 
   // Chart data based on feedback ratings
@@ -64,7 +90,6 @@ const CourseDetails = () => {
 
   return (
     <main className="min-h-screen bg-gradient-to-br from-indigo-100 via-blue-100 to-purple-100 py-16 px-6 md:px-12 flex flex-col justify-center items-center">
-
       {/* Course Header */}
       <motion.div
         className="max-w-6xl w-full flex flex-col md:flex-row bg-white/60 backdrop-blur-lg rounded-3xl shadow-2xl overflow-hidden"
@@ -114,7 +139,10 @@ const CourseDetails = () => {
               />
               <div>
                 <p className="text-gray-700">
-                  Provided by <span className="font-semibold text-indigo-600">{course.providerName}</span>
+                  Provided by{" "}
+                  <span className="font-semibold text-indigo-600">
+                    {course.providerName}
+                  </span>
                 </p>
                 <p className="text-gray-500 text-sm">{course.providerEmail}</p>
                 {course.providerProfile && (
@@ -134,26 +162,39 @@ const CourseDetails = () => {
               {[...Array(5)].map((_, i) => (
                 <FaStar
                   key={i}
-                  className={`${i < Math.floor(course.rating) ? "text-yellow-400" : "text-gray-300"}`}
+                  className={`${
+                    i < Math.floor(course.rating)
+                      ? "text-yellow-400"
+                      : "text-gray-300"
+                  }`}
                 />
               ))}
-              <span className="ml-2 text-gray-700 text-sm">{course.rating} / 5 Rating</span>
+              <span className="ml-2 text-gray-700 text-sm">
+                {course.rating} / 5 Rating
+              </span>
             </div>
 
             {/* Course Info */}
             <div className="grid grid-cols-2 gap-3 mb-4">
               <p className="text-gray-700 font-medium">
-                Category: <span className="text-gray-900">{course.category}</span>
+                Category:{" "}
+                <span className="text-gray-900">{course.category}</span>
               </p>
               <p className="text-gray-700 font-medium">
-                Slots: <span className="text-gray-900">{course.slotsAvailable}</span>
+                Slots:{" "}
+                <span className="text-gray-900">{course.slotsAvailable}</span>
               </p>
               <p className="text-gray-700 font-medium">
-                Price: <span className="text-blue-700 font-bold text-lg">${course.price}</span>
+                Price:{" "}
+                <span className="text-blue-700 font-bold text-lg">
+                  ${course.price}
+                </span>
               </p>
             </div>
 
-            <p className="text-gray-600 leading-relaxed mb-6">{course.description}</p>
+            <p className="text-gray-600 leading-relaxed mb-6">
+              {course.description}
+            </p>
 
             <div className="flex gap-3">
               <button className="w-1/2 bg-indigo-600 text-white py-3 rounded-lg font-semibold hover:bg-indigo-700 transition-all shadow-md hover:shadow-lg">
@@ -212,7 +253,12 @@ const CourseDetails = () => {
               >
                 <div className="flex items-center gap-2">
                   {[...Array(5)].map((_, i) => (
-                    <FaStar key={i} className={`${i < fb.rating ? "text-yellow-400" : "text-gray-300"}`} />
+                    <FaStar
+                      key={i}
+                      className={`${
+                        i < fb.rating ? "text-yellow-400" : "text-gray-300"
+                      }`}
+                    />
                   ))}
                   <span className="text-gray-700 font-semibold">{fb.name}</span>
                 </div>

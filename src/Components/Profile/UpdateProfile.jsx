@@ -1,4 +1,4 @@
-import React, { useContext, useState } from "react";
+import React, { useContext, useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import { AuthContext } from "../../Provider/AuthProvider";
 import { toast } from "react-hot-toast";
@@ -14,6 +14,10 @@ const UpdateProfile = () => {
     location: "",
     bio: "",
   });
+
+    useEffect(() => {
+    window.scrollTo(0, 0);
+  }, []);
   const navigate = useNavigate()
 
   const handleChange = (e) =>
