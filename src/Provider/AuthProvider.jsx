@@ -3,6 +3,7 @@ import React, { createContext, useEffect, useState } from "react";
 import {
   createUserWithEmailAndPassword,
   getAuth,
+  GithubAuthProvider,
   GoogleAuthProvider,
   onAuthStateChanged,
   sendPasswordResetEmail,
@@ -16,7 +17,12 @@ import app from "../Firebase/firebase.config";
 export const AuthContext = createContext();
 
 const auth = getAuth(app);
+
+//google provider
 const googleProvider = new GoogleAuthProvider();
+
+// github provider
+const githubProvider = new GithubAuthProvider()
 
 const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null);
@@ -43,11 +49,17 @@ const AuthProvider = ({ children }) => {
     return signOut(auth);
   };
 
-  //   google auth provider
+  //   google auth 
 
   const googleAuthProvider = () => {
     return signInWithPopup(auth, googleProvider);
   };
+
+  // github auth 
+
+  const githubAuthProvider = ()=>{
+    return signInWithPopup(auth, githubProvider);
+  }
 
  
 
@@ -72,7 +84,8 @@ const AuthProvider = ({ children }) => {
     LoginUser,
     setUser,
     createUser,
-    googleAuthProvider
+    googleAuthProvider,
+    githubAuthProvider
   };
   return <AuthContext value={authData}>{children}</AuthContext>;
 };
