@@ -19,6 +19,7 @@ const Home = () => {
             <HowItWorks></HowItWorks>
            <Category data={data}></Category>
            <SponsorMarquee></SponsorMarquee>
+           
         </div>
     );
 };

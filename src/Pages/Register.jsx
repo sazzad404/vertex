@@ -7,17 +7,15 @@ import { AuthContext } from "../Provider/AuthProvider";
 import { FcGoogle } from "react-icons/fc";
 import { FaRegEye, FaRegEyeSlash } from "react-icons/fa";
 
-
-
 const Register = () => {
   const [nameError, setNameError] = useState("");
+  const [passwordError, setPasswordError]= useState('')
   const [form, setForm] = useState({
     name: "",
     email: "",
     password: "",
     photo: "",
   });
-  
   const [view, setView] = useState(false);
   const navigate = useNavigate();
 
@@ -32,12 +30,33 @@ const Register = () => {
   const handleRegister = (e) => {
     e.preventDefault();
     const name = form.name;
+    const password = form.password;
+
+    // Name validation
     if (name.length < 5) {
       setNameError("Name should be more than 5 characters");
       return;
     } else setNameError("");
 
-    createUser(form.email, form.password)
+    // Password validation
+    const uppercaseReg = /[A-Z]/;
+    const lowercaseReg = /[a-z]/;
+
+    if (password.length < 6) {
+      setPasswordError("Password must be at least 6 characters long");
+      return;
+    }
+    if (!uppercaseReg.test(password)) {
+      setPasswordError("Password must contain at least one uppercase letter");
+      return;
+    }
+    if (!lowercaseReg.test(password)) {
+      setPasswordError("Password must contain at least one lowercase letter");
+      return;
+    }
+
+    // Create user
+    createUser(form.email, password)
       .then((result) => {
         const user = result.user;
         updateUser({ displayName: form.name, photoURL: form.photo })
@@ -104,7 +123,9 @@ const Register = () => {
               required
               className="p-3 rounded-md bg-white/20 text-white placeholder-white focus:outline-none focus:ring-2 focus:ring-indigo-400"
             />
-            {nameError && <p className="text-red-400 text-sm mt-1">{nameError}</p>}
+            {nameError && (
+              <p className="text-red-400 text-sm mt-1">{nameError}</p>
+            )}
           </fieldset>
 
           {/* Photo URL */}
@@ -153,6 +174,7 @@ const Register = () => {
               required
               className="p-3 rounded-md bg-white/20 text-white placeholder-white focus:outline-none focus:ring-2 focus:ring-indigo-400"
             />
+            {passwordError && <p className="text-red-400 text-sm mt-1">{passwordError}</p>}
             <span
               className="absolute right-3 top-3 cursor-pointer text-white"
               onClick={handleView}

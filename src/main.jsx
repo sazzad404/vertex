@@ -49,13 +49,21 @@ const router = createBrowserRouter([
         hydrateFallbackElement: <LoaderCircle></LoaderCircle>,
       },
       {
-        path:"/profile",
-        element: <Profile></Profile>
+        path: "/profile",
+        element: (
+          <PrivateRoute>
+            <Profile></Profile>
+          </PrivateRoute>
+        ),
       },
       {
         path: "/updateprofile",
-        element: <UpdateProfile></UpdateProfile>
-      }
+        element: (
+          <PrivateRoute>
+            <UpdateProfile></UpdateProfile>
+          </PrivateRoute>
+        ),
+      },
     ],
   },
   {
