@@ -75,7 +75,9 @@ const Register = () => {
 
   const handleSignInWithGoogle = () => {
     googleAuthProvider()
-      .then((result) => {
+      .then(() => {
+        
+    
         toast.success("Logged in with Google 🎉");
         navigate("/home");
       })

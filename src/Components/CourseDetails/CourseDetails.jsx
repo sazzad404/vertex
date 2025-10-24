@@ -170,7 +170,7 @@ const CourseDetails = () => {
         </motion.div>
       </motion.div>
 
-      {/* Chart Section - full width, below card */}
+      {/* Chart Section  */}
       <motion.div
         className="mt-12 w-full max-w-5xl bg-white/60 backdrop-blur-lg rounded-3xl p-8 shadow-lg"
         initial={{ opacity: 0, y: 50 }}
@@ -183,7 +183,7 @@ const CourseDetails = () => {
         <Bar data={chartData} options={chartOptions} />
       </motion.div>
 
-      {/* Feedback Section - chart er niche */}
+      {/* Feedback Sectionn  */}
       <motion.div
         className="mt-8 w-full max-w-5xl bg-white/60 backdrop-blur-lg rounded-3xl p-8"
         initial={{ opacity: 0, y: 50 }}

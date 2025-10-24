@@ -40,7 +40,7 @@ const NavBar = () => {
 
   return (
     <div className="navbar px-6">
-      {/* ✅ Toast container */}
+      {/*  Toast container */}
       <Toaster position="top-right" reverseOrder={false} />
 
       <div className="navbar-start">

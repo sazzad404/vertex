@@ -129,7 +129,7 @@ const Profile = () => {
         </div>
       </motion.section>
 
-      {/* Sponsor Showcase (just for show) */}
+      {/* Sponsor ) */}
       <motion.section
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}

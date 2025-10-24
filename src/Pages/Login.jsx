@@ -47,7 +47,7 @@ const Login = () => {
 
   return (
     <div className="relative w-screen h-screen flex justify-center items-center overflow-hidden">
-      {/* Full-cover background */}
+
       <div
         className="absolute w-full h-full z-0"
         style={{
@@ -60,7 +60,7 @@ const Login = () => {
       />
       <div className="absolute w-full h-full bg-black/50 backdrop-blur-sm z-0"></div>
 
-      {/* Centered Card */}
+    
       <motion.div
         initial={{ opacity: 0, y: -50 }}
         animate={{ opacity: 1, y: 0 }}

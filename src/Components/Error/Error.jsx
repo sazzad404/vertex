@@ -1,4 +1,4 @@
-// Error.jsx
+
 import React from "react";
 import { motion } from "framer-motion";
 import { Link } from "react-router";
@@ -33,7 +33,7 @@ const Error = () => {
         </Link>
       </motion.div>
 
-      {/* Floating particles / animation */}
+
       <motion.div
         className="absolute top-0 left-0 w-full h-full pointer-events-none overflow-hidden"
         animate={{ rotate: 360 }}

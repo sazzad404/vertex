@@ -5,7 +5,7 @@ const TopRatedProviders = () => {
   const [providers, setProviders] = useState([]);
 
   useEffect(() => {
-    fetch("/providers.json") // public folder e providers.json file rakhbe
+    fetch("/providers.json")
       .then((res) => res.json())
       .then((data) => setProviders(data))
       .catch((err) => console.error("Failed to load data:", err));
