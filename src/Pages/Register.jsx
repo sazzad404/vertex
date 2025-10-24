@@ -5,11 +5,12 @@ import "react-toastify/dist/ReactToastify.css";
 import { Link, useNavigate } from "react-router";
 import { AuthContext } from "../Provider/AuthProvider";
 import { FcGoogle } from "react-icons/fc";
+import { FaGithub } from "react-icons/fa";
 import { FaRegEye, FaRegEyeSlash } from "react-icons/fa";
 
 const Register = () => {
   const [nameError, setNameError] = useState("");
-  const [passwordError, setPasswordError]= useState('')
+  const [passwordError, setPasswordError] = useState("");
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -19,8 +20,13 @@ const Register = () => {
   const [view, setView] = useState(false);
   const navigate = useNavigate();
 
-  const { createUser, setUser, updateUser, googleAuthProvider } =
-    useContext(AuthContext);
+  const {
+    createUser,
+    setUser,
+    updateUser,
+    githubAuthProvider,
+    googleAuthProvider,
+  } = useContext(AuthContext);
 
   const handleChange = (e) =>
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -73,15 +79,28 @@ const Register = () => {
       });
   };
 
+  // google Auth
+
   const handleSignInWithGoogle = () => {
     googleAuthProvider()
       .then(() => {
-        
-    
         toast.success("Logged in with Google 🎉");
         navigate("/home");
       })
       .catch((err) => console.log(err));
+  };
+
+  // github auth
+
+  const handleSignupWithGithub = () => {
+    githubAuthProvider()
+      .then(() => {
+        toast.success("Logged in with Github 🎉");
+        navigate("/home");
+      })
+      .catch((error) => {
+        console.log(error);
+      });
   };
 
   return (
@@ -176,7 +195,9 @@ const Register = () => {
               required
               className="p-3 rounded-md bg-white/20 text-white placeholder-white focus:outline-none focus:ring-2 focus:ring-indigo-400"
             />
-            {passwordError && <p className="text-red-400 text-sm mt-1">{passwordError}</p>}
+            {passwordError && (
+              <p className="text-red-400 text-sm mt-1">{passwordError}</p>
+            )}
             <span
               className="absolute right-3 top-3 cursor-pointer text-white"
               onClick={handleView}
@@ -215,10 +236,20 @@ const Register = () => {
           onClick={handleSignInWithGoogle}
           whileHover={{ scale: 1.03 }}
           whileTap={{ scale: 0.95 }}
-          className="mt-6 w-full py-3 bg-white text-black font-semibold rounded-md flex items-center justify-center gap-2 shadow-md hover:bg-gray-100 transition-all"
+          className="mt-6 w-full py-3 bg-white text-black font-semibold cursor-pointer rounded-md flex items-center justify-center gap-2 shadow-md hover:bg-gray-100 transition-all"
         >
           <FcGoogle size={24} />
           Sign up with Google
+        </motion.button>
+        <motion.button
+          whileHover={{ scale: 1.03 }}
+          whileTap={{ scale: 0.95 }}
+          className="btn bg-black flex shadow-none w-full mt-3 rounded-lg py-5 text-white border-black hover:transition-all"
+        >
+          <button onClick={handleSignupWithGithub}>
+            
+            <p className="flex gap-3"> <FaGithub size={24} />Login with GitHub</p>
+          </button>
         </motion.button>
       </motion.div>
 
