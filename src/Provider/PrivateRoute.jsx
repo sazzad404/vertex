@@ -12,7 +12,8 @@ const PrivateRoute = ({ children }) => {
   if(loading){
     return <Loader></Loader>
   }
-  if (user && user?.email) {
+  console.log(user);
+  if (user && (user?.email || user?.providerData?.[0]?.email)) {
     return children;
   }
   return <Navigate state={location.pathname} to={"/auth/login"}></Navigate>

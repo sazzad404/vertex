@@ -26,7 +26,9 @@ const Profile = () => {
           {user?.displayName || "Anonymous User"}
         </h1>
         <p className="text-gray-400 text-lg mt-2">
-          {user?.email || "No email available"}
+          {user?.email ||
+            user?.providerData?.[0]?.email ||
+            "No email available"}
         </p>
 
         <p className="mt-4 text-gray-300 max-w-2xl">

@@ -16,7 +16,7 @@ export default function Banner() {
   const [current, setCurrent] = useState(0);
   const slideInterval = useRef(null);
 
-  const { googleAuthProvider, githubAuthProvider } = use(AuthContext);
+  const { googleAuthProvider, githubAuthProvider, user } = use(AuthContext);
 
   const nextSlide = () => {
     setCurrent((prev) => (prev + 1) % slides.length);
@@ -79,27 +79,31 @@ export default function Banner() {
                 Grow your career fast with right mentor.
               </p>
 
-              <button
-                onClick={handleSignInWithGoogle}
-                className="btn 		px-10 py-8   items-center  mt-8 font-semibold text-black transition-all duration-200 bg-yellow-300 rounded-full lg:mt-16 hover:bg-yellow-400 focus:bg-yellow-400"
-              >
-                <p className="flex gap-2 items-center text-xl">
-                  <FcGoogle size={24} /> Login with Google
-                </p>
-              </button>
+              {!user && (
+                <div>
+                  <button
+                    onClick={handleSignInWithGoogle}
+                    className="btn 		px-10 py-8   items-center  mt-8 font-semibold text-black transition-all duration-200 bg-yellow-300 rounded-full lg:mt-16 hover:bg-yellow-400 focus:bg-yellow-400"
+                  >
+                    <p className="flex gap-2 items-center text-xl">
+                      <FcGoogle size={24} /> Login with Google
+                    </p>
+                  </button>
 
-              <p className="mt-5  text-gray-600">
-                <button
-                  onClick={handleSignInWithGithub}
-                  className="btn px-10 py-8 rounded-4xl bg-black text-white border-black"
-                >
-                  <p className="text-xl flex items-center gap-2">
-                    {" "}
-                    <FaGithub size={24} />
-                    Login with GitHub
+                  <p className="mt-5  text-gray-600">
+                    <button
+                      onClick={handleSignInWithGithub}
+                      className="btn px-10 py-8 rounded-4xl bg-black text-white border-black"
+                    >
+                      <p className="text-xl flex items-center gap-2">
+                        {" "}
+                        <FaGithub size={24} />
+                        Login with GitHub
+                      </p>
+                    </button>
                   </p>
-                </button>
-              </p>
+                </div>
+              )}
             </div>
 
             <div
