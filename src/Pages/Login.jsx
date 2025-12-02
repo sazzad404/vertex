@@ -5,6 +5,8 @@ import "react-toastify/dist/ReactToastify.css";
 import { Link, useLocation, useNavigate } from "react-router";
 import { AuthContext } from "../Provider/AuthProvider";
 import { FaRegEye, FaRegEyeSlash } from "react-icons/fa";
+import { FcGoogle } from "react-icons/fc";
+import { FaGithub } from "react-icons/fa";
 
 const Login = () => {
   const [form, setForm] = useState({ email: "", password: "" });
@@ -12,30 +14,30 @@ const Login = () => {
   const [view, setView] = useState(false);
   const emailRef = useRef(null);
 
+  const location = useLocation();
+  const navigate = useNavigate();
+  const { LoginUser, forgotPassword, googleAuthProvider, githubAuthProvider } =
+    useContext(AuthContext);
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
-  const location = useLocation();
-  const navigate = useNavigate();
-  const { LoginUser, forgotPassword } = useContext(AuthContext);
-
   const handleChange = (e) =>
     setForm({ ...form, [e.target.name]: e.target.value });
+
+  const handleView = () => setView(!view);
 
   const handleLogin = (e) => {
     e.preventDefault();
     const email = form.email;
     const password = form.password;
 
-    //login 
     LoginUser(email, password)
       .then((result) => {
-        const user = result.user;
-        console.log(user);
         navigate(location.state ? location.state : "/home");
       })
-      .catch((error) => setError(error.code));
+      .catch((err) => setError(err.code));
   };
 
   const handleForgotPassword = () => {
@@ -49,7 +51,25 @@ const Login = () => {
       .catch(() => toast.error("Failed to send reset email!"));
   };
 
-  const handleView = () => setView(!view);
+  // --- Google Auth ---
+  const handleSignInWithGoogle = () => {
+    googleAuthProvider()
+      .then(() => {
+        toast.success("Logged in with Google 🎉");
+        navigate("/home");
+      })
+      .catch((err) => console.log(err));
+  };
+
+  // --- Github Auth ---
+  const handleSignupWithGithub = () => {
+    githubAuthProvider()
+      .then(() => {
+        toast.success("Logged in with Github 🎉");
+        navigate("/home");
+      })
+      .catch((err) => console.log(err));
+  };
 
   return (
     <div className="relative w-screen h-screen flex justify-center items-center overflow-hidden">
@@ -60,7 +80,6 @@ const Login = () => {
             "url('https://i.ibb.co/B2cGVhgL/pexels-josh-hild-1270765-2448749.jpg')",
           backgroundSize: "cover",
           backgroundPosition: "center",
-          backgroundRepeat: "no-repeat",
         }}
       />
       <div className="absolute w-full h-full bg-black/50 backdrop-blur-sm z-0"></div>
@@ -105,19 +124,12 @@ const Login = () => {
               required
               className="p-3 rounded-md bg-white/20 text-white placeholder-white focus:outline-none focus:ring-2 focus:ring-indigo-400"
             />
-            {view ? (
-              <FaRegEyeSlash
-                size={22}
-                className="absolute right-3 top-3 cursor-pointer text-white/80"
-                onClick={handleView}
-              />
-            ) : (
-              <FaRegEye
-                size={22}
-                className="absolute right-3 top-3 cursor-pointer text-white/80"
-                onClick={handleView}
-              />
-            )}
+            <span
+              className="absolute right-3 top-3 cursor-pointer text-white/80"
+              onClick={handleView}
+            >
+              {view ? <FaRegEyeSlash size={22} /> : <FaRegEye size={22} />}
+            </span>
           </fieldset>
 
           <p
@@ -146,9 +158,36 @@ const Login = () => {
             </Link>
           </p>
         </form>
+
+        {/* OR Divider */}
+        <div className="mt-6 flex items-center justify-center gap-2 text-white">
+          <hr className="w-16 border-gray-400/40" />
+          <span>OR</span>
+          <hr className="w-16 border-gray-400/40" />
+        </div>
+
+        {/* Social Login Buttons */}
+        <motion.button
+          onClick={handleSignInWithGoogle}
+          whileHover={{ scale: 1.03 }}
+          whileTap={{ scale: 0.95 }}
+          className="mt-6 w-full py-3 bg-white text-black font-semibold cursor-pointer rounded-md flex items-center justify-center gap-2 shadow-md hover:bg-gray-100 transition-all"
+        >
+          <FcGoogle size={24} />
+          Log in with Google
+        </motion.button>
+
+        <motion.button
+          whileHover={{ scale: 1.03 }}
+          whileTap={{ scale: 0.95 }}
+          className="mt-3 w-full py-3 bg-black text-white font-semibold rounded-md flex items-center justify-center gap-2 shadow-md hover:bg-gray-800 transition-all"
+          onClick={handleSignupWithGithub}
+        >
+          <FaGithub size={24} />
+          Log in with GitHub
+        </motion.button>
       </motion.div>
 
-      {/* Toast */}
       <ToastContainer position="top-center" />
     </div>
   );
