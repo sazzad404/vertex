@@ -18,6 +18,9 @@ import LoaderCircle from "./Components/Loader/LoaderCircle.jsx";
 import Error from "./Components/Error/Error.jsx";
 import Profile from "./Components/Profile/Profile.jsx";
 import UpdateProfile from "./Components/Profile/UpdateProfile.jsx";
+import Support from "./Components/Support Us/Support.jsx";
+import AllCourse from "./Components/AllCourse/AllCourse.jsx";
+import AllCourses from "./Components/AllCourse/AllCourse.jsx";
 
 const router = createBrowserRouter([
   {
@@ -35,16 +38,24 @@ const router = createBrowserRouter([
         element: <Home></Home>,
       },
       {
+        path: "all-course",
+        Component: AllCourses,
+        loader: async () => {
+          const res = await fetch("/data.json")
+          return res.json();
+        },
+      },
+      {
         path: "/about",
         element: <About></About>,
       },
       {
+        path: "/support",
+        Component: Support,
+      },
+      {
         path: "/coursedetails/:skillId",
-        element: (
-          <PrivateRoute>
-            <CourseDetails></CourseDetails>
-          </PrivateRoute>
-        ),
+        element: <CourseDetails></CourseDetails>,
         loader: () => fetch("/data.json"),
         hydrateFallbackElement: <LoaderCircle></LoaderCircle>,
       },

@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 
 const Footer = () => {
   return (
@@ -17,72 +18,141 @@ const Footer = () => {
               learn faster, and achieve your goals with confidence.
             </p>
 
+            {/* Social Icons (external) */}
             <ul className="flex items-center space-x-3 mt-7">
-              {[
-                "M19.633 7.997c.013.175.013.349.013.523 0 5.325-4.053 11.461-11.46 11.461...",
-                "M13.397 20.997v-8.196h2.765l.411-3.209h-3.176V7.548c0-.926.258-1.56...",
-                "M11.999 7.377a4.623 4.623 0 1 0 0 9.248 4.623 4.623 0 0 0 0-9.248z...",
-                "M12.026 2c-5.509 0-9.974 4.465-9.974 9.974 0 4.406 2.857 8.145 6.821 9.465...",
-              ].map((d, i) => (
-                <li key={i}>
-                  <a
-                    href="#"
-                    className="flex items-center justify-center w-8 h-8 bg-gray-800 rounded-full hover:bg-indigo-600 transition-colors"
+              {/* Facebook */}
+              <li>
+                <a
+                  href="https://www.facebook.com/sazzadhossain444"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Facebook"
+                  className="flex items-center justify-center w-8 h-8 bg-gray-800 rounded-full hover:bg-indigo-600 transition-colors"
+                >
+                  <svg
+                    className="w-4 h-4 text-white"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
                   >
-                    <svg
-                      className="w-4 h-4 text-white"
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 24 24"
-                      fill="currentColor"
-                    >
-                      <path d={d}></path>
-                    </svg>
-                  </a>
-                </li>
-              ))}
+                    <path d="M22 12a10 10 0 1 0-11.5 9.9v-7H8v-3h2.5V9.5c0-2.5 1.5-3.9 3.7-3.9 1 0 2 .1 2.3.1v2.6H15c-1.2 0-1.6.8-1.6 1.6V12H18l-.5 3h-3v7A10 10 0 0 0 22 12" />
+                  </svg>
+                </a>
+              </li>
+
+              {/* YouTube */}
+              <li>
+                <a
+                  href="https://youtube.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="YouTube"
+                  className="flex items-center justify-center w-8 h-8 bg-gray-800 rounded-full hover:bg-indigo-600 transition-colors"
+                >
+                  <svg
+                    className="w-4 h-4 text-white"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path d="M21.8 8.2s-.2-1.5-.8-2.1c-.7-.8-1.5-.8-1.9-.9C16.3 5 12 5 12 5h0s-4.3 0-7.1.2c-.4 0-1.3.1-1.9.9-.6.6-.8 2.1-.8 2.1S2 9.8 2 11.5v1c0 1.7.2 3.3.2 3.3s.2 1.5.8 2.1c.7.8 1.7.8 2.1.9 1.5.1 6.9.2 6.9.2s4.3 0 7.1-.2c.4 0 1.2-.1 1.9-.9.6-.6.8-2.1.8-2.1s.2-1.6.2-3.3v-1c0-1.7-.2-3.3-.2-3.3zM10 14.7V8.8l5.4 2.9-5.4 3z" />
+                  </svg>
+                </a>
+              </li>
+
+              {/* Instagram */}
+              <li>
+                <a
+                  href="https://instagram.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Instagram"
+                  className="flex items-center justify-center w-8 h-8 bg-gray-800 rounded-full hover:bg-indigo-600 transition-colors"
+                >
+                  <svg
+                    className="w-4 h-4 text-white"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path d="M7 2C4.2 2 2 4.2 2 7v10c0 2.8 2.2 5 5 5h10c2.8 0 5-2.2 5-5V7c0-2.8-2.2-5-5-5H7zm10 2a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3h10zm-5 3.3A4.7 4.7 0 1 0 16.7 12 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 3-3 3 3 0 0 1-3 3zm4.8-8.8a1.1 1.1 0 1 1-1.1-1.1 1.1 1.1 0 0 1 1.1 1.1z" />
+                  </svg>
+                </a>
+              </li>
+
+              {/* LinkedIn */}
+              <li>
+                <a
+                  href="https://www.linkedin.com/in/md-sazzad-hasan/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn"
+                  className="flex items-center justify-center w-8 h-8 bg-gray-800 rounded-full hover:bg-indigo-600 transition-colors"
+                >
+                  <svg
+                    className="w-4 h-4 text-white"
+                    fill="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path d="M4.98 3.5A2.5 2.5 0 1 0 5 8.49a2.5 2.5 0 0 0-.02-4.99zM3 9h4v12H3zm7 0h3.6v1.7h.1a4 4 0 0 1 3.6-2c3.9 0 4.6 2.6 4.6 6v6H17v-5.3c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H10z" />
+                  </svg>
+                </a>
+              </li>
             </ul>
           </div>
 
-          {/* Company Links */}
+          {/* Company Links (internal) */}
           <div>
             <p className="text-sm font-semibold tracking-widest uppercase text-gray-400">
-              Company
+              Pages
             </p>
             <ul className="mt-5 space-y-3">
-              {["About", "Features", "Works", "Career"].map((item, i) => (
-                <li key={i}>
-                  <a
-                    href="#"
-                    className="text-gray-300 hover:text-indigo-500 transition-colors"
-                  >
-                    {item}
-                  </a>
-                </li>
-              ))}
+              <li>
+                <Link to="/about" className="text-gray-300 hover:text-indigo-500 transition-colors">
+                  About
+                </Link>
+              </li>
+              <li>
+                <Link to="/profile" className="text-gray-300 hover:text-indigo-500 transition-colors">
+                  profile
+                </Link>
+              </li>
+              <li>
+                <Link to="/all-course" className="text-gray-300 hover:text-indigo-500 transition-colors">
+                  All Course 
+                </Link>
+              </li>
+              <li>
+                <Link to="/" className="text-gray-300 hover:text-indigo-500 transition-colors">
+                  Check out
+                </Link>
+              </li>
             </ul>
           </div>
 
-          {/* Help Links */}
+          {/* Help Links (internal) */}
           <div>
             <p className="text-sm font-semibold tracking-widest uppercase text-gray-400">
               Help
             </p>
             <ul className="mt-5 space-y-3">
-              {[
-                "Customer Support",
-                "Delivery Details",
-                "Terms & Conditions",
-                "Privacy Policy",
-              ].map((item, i) => (
-                <li key={i}>
-                  <a
-                    href="#"
-                    className="text-gray-300 hover:text-indigo-500 transition-colors"
-                  >
-                    {item}
-                  </a>
-                </li>
-              ))}
+              <li>
+                <Link to="/support" className="text-gray-300 hover:text-indigo-500 transition-colors">
+                  Customer Support
+                </Link>
+              </li>
+              <li>
+                <Link to="/delivery" className="text-gray-300 hover:text-indigo-500 transition-colors">
+                  Delivery Details
+                </Link>
+              </li>
+              <li>
+                <Link to="/terms" className="text-gray-300 hover:text-indigo-500 transition-colors">
+                  Terms & Conditions
+                </Link>
+              </li>
+              <li>
+                <Link to="/privacy" className="text-gray-300 hover:text-indigo-500 transition-colors">
+                  Privacy Policy
+                </Link>
+              </li>
             </ul>
           </div>
 

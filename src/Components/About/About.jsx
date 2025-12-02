@@ -1,8 +1,11 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { NavLink } from "react-router";
 import { motion } from "framer-motion";
 
 const About = () => {
+  useEffect(() => {
+    window.scrollTo({ top: 0, left: 0 });
+  }, []);
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Hero Banner */}
@@ -26,7 +29,8 @@ const About = () => {
           transition={{ delay: 0.5, duration: 1 }}
           className="text-lg sm:text-xl md:text-2xl max-w-3xl mx-auto text-white/90"
         >
-          Discover how Vertex connects learners and instructors, helping you explore, learn, and grow your skills in a modern, engaging platform.
+          Discover how Vertex connects learners and instructors, helping you
+          explore, learn, and grow your skills in a modern, engaging platform.
         </motion.p>
       </motion.section>
 
@@ -43,10 +47,15 @@ const About = () => {
             Our Mission
           </h2>
           <p className="text-gray-600 text-lg mb-4">
-            At Vertex, our mission is to make learning accessible, engaging, and rewarding. We connect learners with top instructors across diverse categories, empowering everyone to acquire new skills at their own pace.
+            At Vertex, our mission is to make learning accessible, engaging, and
+            rewarding. We connect learners with top instructors across diverse
+            categories, empowering everyone to acquire new skills at their own
+            pace.
           </p>
           <p className="text-gray-600 text-lg">
-            Whether it’s coding, design, photography, cooking, or personal development, we provide a modern platform where learners can grow and instructors can share their expertise globally.
+            Whether it’s coding, design, photography, cooking, or personal
+            development, we provide a modern platform where learners can grow
+            and instructors can share their expertise globally.
           </p>
         </div>
         <motion.div
@@ -80,7 +89,9 @@ const About = () => {
               whileHover={{ scale: 1.1 }}
               className="transition-transform duration-300"
             >
-              <h3 className="text-4xl font-bold text-indigo-600 mb-2">{stat.num}</h3>
+              <h3 className="text-4xl font-bold text-indigo-600 mb-2">
+                {stat.num}
+              </h3>
               <p className="text-gray-600">{stat.label}</p>
             </motion.div>
           ))}
@@ -99,7 +110,8 @@ const About = () => {
           Ready to Start Learning?
         </h2>
         <p className="text-lg sm:text-xl mb-6 max-w-2xl mx-auto">
-          Join thousands of learners and instructors on Vertex today. Explore courses, connect with experts, and grow your skills.
+          Join thousands of learners and instructors on Vertex today. Explore
+          courses, connect with experts, and grow your skills.
         </p>
         <motion.button
           whileHover={{ scale: 1.05 }}

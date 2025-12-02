@@ -27,6 +27,8 @@ const Login = () => {
     e.preventDefault();
     const email = form.email;
     const password = form.password;
+
+    //login 
     LoginUser(email, password)
       .then((result) => {
         const user = result.user;

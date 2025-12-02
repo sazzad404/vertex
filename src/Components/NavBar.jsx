@@ -10,7 +10,7 @@ const NavBar = () => {
   const handleLogOut = async () => {
     try {
       await logOut();
-      toast.success("You Logged out successfully! 👋");
+      toast.success("You Logged out successfully!");
     } catch (error) {
       toast.error(error.message || "Failed to log out");
     }
@@ -28,6 +28,16 @@ const NavBar = () => {
           About
         </NavLink>
       </li>
+      <li>
+        <NavLink to="/all-course" className="font-semibold text-lg">
+          All Course
+        </NavLink>
+      </li>
+      <li>
+        <NavLink to="/support" className="font-semibold text-lg">
+          Support Us
+        </NavLink>
+      </li>
       {user && (
         <li>
           <NavLink to="/profile" className="font-semibold text-lg">
@@ -39,7 +49,7 @@ const NavBar = () => {
   );
 
   return (
-    <div className="navbar px-6">
+    <div className="navbar fixed bg-[#FCF8F1] z-50 px-8">
       {/*  Toast container */}
       <Toaster position="top-right" reverseOrder={false} />
 

@@ -6,6 +6,7 @@ import PopulerSkill from '../PopulerSkill/PopulerSkill';
 import TopRatedProviders from '../TopRatedProviders/TopRatedProviders';
 import HowItWorks from '../HowItWorks/HowitWorks';
 import SponsorMarquee from '../Sponsor/Sponsor';
+import CourseOfferCard from '../CourseOfferCard/CourseOfferCard';
 
 const Home = () => {
     const data = useLoaderData()
@@ -17,6 +18,7 @@ const Home = () => {
         <div>
            
            <Banner ></Banner>
+           <CourseOfferCard></CourseOfferCard>
             <PopulerSkill data ={data}></PopulerSkill>
             <TopRatedProviders></TopRatedProviders>
             <HowItWorks></HowItWorks>
